@@ -1,0 +1,1 @@
+{"name":"Ｆ整備手帳α","description":"シンプルなマットスタイルの整備案件・タスク・タイムライン管理PWA。Googleドライブ(GAS)自動同期対応。","requestFramePermissions":["camera"],"majorCapabilities":["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]}

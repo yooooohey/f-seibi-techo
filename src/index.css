@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", system-ui, -apple-system, sans-serif;
+
+  /* Crisp, squarer corner scale across the entire UI */
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 5px;
+  --radius-2xl: 6px;
+  --radius-3xl: 8px;
+}
+
+@layer base {
+  :root {
+    --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", system-ui, -apple-system, sans-serif;
+    --font-mono: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", system-ui, -apple-system, sans-serif;
+
+    /* Matte Light Palette */
+    --bg-canvas: #F4F4F2;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #EAEAE6;
+    --border-hairline: #E0E0DB;
+    --text-primary: #1C1E21;
+    --text-secondary: #5A5E66;
+    --text-muted: #7C818A;
+    --accent-primary: #2D5A7B;
+    --accent-primary-hover: #234763;
+  }
+
+  .dark {
+    /* Matte Dark Palette */
+    --bg-canvas: #141517;
+    --bg-surface: #1C1E22;
+    --bg-subtle: #24272C;
+    --border-hairline: #2D3138;
+    --text-primary: #ECEEF0;
+    --text-secondary: #A6ACB5;
+    --text-muted: #7B818C;
+    --accent-primary: #5B96C2;
+    --accent-primary-hover: #70A6CE;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-feature-settings: "palt" 0;
+    -webkit-tap-highlight-color: transparent;
+    width: 100%;
+    max-width: 100%;
+    overscroll-behavior-x: none;
+  }
+
+  body {
+    width: 100%;
+    max-width: 100%;
+    overscroll-behavior-x: none;
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  html[data-text-size="sm"] {
+    font-size: 14px;
+  }
+
+  html[data-text-size="md"] {
+    font-size: 16px;
+  }
+
+  html[data-text-size="lg"] {
+    font-size: 18px;
+  }
+
+  body,
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--font-sans);
+  }
+
+  .dark body {
+    letter-spacing: 0.01em;
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Matte scrollbar refinement */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 129, 138, 0.35);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 129, 138, 0.55);
+}
+
+/* Hide scrollbars on horizontal mobile tab strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe area helper for PWA / Android gesture bar bottom navigation */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@keyframes shake-x {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-shake {
+  animation: shake-x 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
